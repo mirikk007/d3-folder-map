@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Atlas · Карта папки</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="logo"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 3H22V21H2Z M11 3V21 M11 12H22 M16 12V21" /></svg></span
+          >Atlas
+        </div>
+        <small>Локальный режим</small>
+      </header>
+      <h1>Карта папки</h1>
+      <p>Найдите крупные файлы и откройте подкаталог прямо на диаграмме.</p>
+      <div id="alert" role="alert"></div>
+      <section>
+        <div class="line">
+          <div id="trail" class="group"></div>
+          <div class="group">
+            <select id="kind" aria-label="Расширение"></select
+            ><label class="pick solid"
+              >Выбрать папку<input id="files" type="file" multiple webkitdirectory
+            /></label>
+          </div>
+        </div>
+        <div id="tiles" aria-label="Площадь блока соответствует размеру"></div>
+        <div class="line">
+          <span id="info"></span><button id="save" class="soft">Отчёт JSON ↓</button>
+        </div>
+      </section>
+
+      <footer>
+        <span>На базе <a href="https://github.com/d3/d3">d3/d3</a></span
+        ><a href="https://github.com/mirikk007/d3-folder-map">Код и инструкция ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/d3.min.js"></script>
+    <script src="extension.js"></script>
+    <script src="helpers.js"></script>
+  </body>
+</html>
